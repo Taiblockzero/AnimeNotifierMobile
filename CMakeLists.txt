@@ -19,6 +19,7 @@ qt_add_qml_module(appAnimeNotifierMobile
         SOURCES searchListModel.h
         SOURCES searchListModel.cpp
         SOURCES authManager.h
+        SOURCES authManager.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
