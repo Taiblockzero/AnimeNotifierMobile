@@ -23,5 +23,5 @@ public:
     void setSearches(const QStringList &searches);
 
 private:
-    QStringList m_searches;
+    QStringList searches_;
 };
