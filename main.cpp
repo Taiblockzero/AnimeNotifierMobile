@@ -15,8 +15,8 @@ int main(int argc, char *argv[])
     AuthManager authManager;
     SearchListModel searchModel;
 
-    engine.rootContext()->setContextProperty("authManager", &authManager);
-    engine.rootContext()->setContextProperty("searchModel", &searchModel);
+    qmlRegisterSingletonInstance("AnimeNotifierMobile", 1, 0, "AuthManager", &authManager);
+    qmlRegisterSingletonInstance("AnimeNotifierMobile", 1, 0, "SearchModel", &searchModel);
 
     QObject::connect(
         &engine,

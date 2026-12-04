@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import AnimeNotifierMobile
 
 Window {
     id: root
@@ -13,13 +14,13 @@ Window {
     StackView {
         id: stackView
         anchors.fill: parent
-        initialItem: authManager.isAuthenticated ? searchesPage : loginPage
+        initialItem: AuthManager.isAuthenticated ? searchesPage : loginPage
     }
 
     Connections {
-        target: authManager
+        target: AuthManager
         function onIsAuthenticatedChanged() {
-            if (authManager.isAuthenticated) {
+            if (AuthManager.isAuthenticated) {
                 stackView.replace(searchesPage)
             } else {
                 stackView.replace(loginPage)
@@ -83,7 +84,7 @@ Window {
                 }
 
                 Text {
-                    text: authManager.errorMessage
+                    text: AuthManager.errorMessage
                     color: "#EF4444"
                     font.pixelSize: 14
                     wrapMode: Text.WordWrap
@@ -93,8 +94,8 @@ Window {
 
                 Button {
                     id: loginButton
-                    text: authManager.isLoading ? "Signing in..." : "Sign In"
-                    enabled: !authManager.isLoading && emailField.text.trim() !== "" && passwordField.text !== ""
+                    text: AuthManager.isLoading ? "Signing in..." : "Sign In"
+                    enabled: !AuthManager.isLoading && emailField.text.trim() !== "" && passwordField.text !== ""
                     Layout.fillWidth: true
                     Layout.preferredHeight: 48
 
@@ -112,7 +113,7 @@ Window {
                         verticalAlignment: Text.AlignVCenter
                     }
 
-                    onClicked: authManager.login(emailField.text.trim(), passwordField.text)
+                    onClicked: AuthManager.login(emailField.text.trim(), passwordField.text)
                 }
             }
         }
@@ -141,7 +142,7 @@ Window {
 
                     Button {
                         text: "Logout"
-                        onClicked: authManager.logout()
+                        onClicked: AuthManager.logout()
 
                         background: Rectangle {
                             color: parent.down ? "#333333" : "#1E1E1E"
@@ -181,7 +182,7 @@ Window {
 
                         onAccepted: {
                             if (inputField.text !== "") {
-                                searchModel.addSearch(inputField.text)
+                                SearchModel.addSearch(inputField.text)
                                 inputField.text = ""
                             }
                         }
@@ -207,7 +208,7 @@ Window {
 
                         onClicked: {
                             if (inputField.text !== "") {
-                                searchModel.addSearch(inputField.text)
+                                SearchModel.addSearch(inputField.text)
                                 inputField.text = ""
                             }
                         }
@@ -220,7 +221,7 @@ Window {
                     Layout.fillHeight: true
                     clip: true
                     spacing: 8
-                    model: searchModel
+                    model: SearchModel
 
                     delegate: Rectangle {
                         width: listView.width
@@ -261,7 +262,7 @@ Window {
                                 }
 
                                 onClicked: {
-                                    searchModel.removeSearch(index)
+                                    SearchModel.removeSearch(index)
                                 }
                             }
                         }
