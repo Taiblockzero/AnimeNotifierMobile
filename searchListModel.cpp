@@ -4,23 +4,23 @@ SearchListModel::SearchListModel(QObject *parent)
     : QAbstractListModel(parent)
 {
     // Mock initial data for testing the UI layout
-    m_searches << "Black Clover" << "MarriageToxin" << "Chainsaw Man";
+    searches_ << "Black Clover" << "MarriageToxin" << "Chainsaw Man";
 }
 
 int SearchListModel::rowCount(const QModelIndex &parent) const
 {
     if (parent.isValid())
         return 0;
-    return m_searches.count();
+    return searches_.count();
 }
 
 QVariant SearchListModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid() || index.row() < 0 || index.row() >= m_searches.count())
+    if (!index.isValid() || index.row() < 0 || index.row() >= searches_.count())
         return QVariant();
 
     if (role == TitleRole) {
-        return m_searches.at(index.row());
+        return searches_.at(index.row());
     }
 
     return QVariant();
@@ -38,24 +38,24 @@ void SearchListModel::addSearch(const QString &title)
     if (title.trimmed().isEmpty())
         return;
 
-    beginInsertRows(QModelIndex(), m_searches.count(), m_searches.count());
-    m_searches.append(title.trimmed());
+    beginInsertRows(QModelIndex(), searches_.count(), searches_.count());
+    searches_.append(title.trimmed());
     endInsertRows();
 }
 
 void SearchListModel::removeSearch(int index)
 {
-    if (index < 0 || index >= m_searches.count())
+    if (index < 0 || index >= searches_.count())
         return;
 
     beginRemoveRows(QModelIndex(), index, index);
-    m_searches.removeAt(index);
+    searches_.removeAt(index);
     endRemoveRows();
 }
 
 void SearchListModel::setSearches(const QStringList &searches)
 {
     beginResetModel();
-    m_searches = searches;
+    searches_ = searches;
     endResetModel();
 }

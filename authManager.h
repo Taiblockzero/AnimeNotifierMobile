@@ -17,11 +17,11 @@ class AuthManager : public QObject
 public:
     explicit AuthManager(QObject *parent = nullptr);
 
-    bool isAuthenticated() const { return !m_accessToken.isEmpty() && !m_userId.isEmpty(); }
-    bool isLoading() const { return m_isLoading; }
-    QString errorMessage() const { return m_errorMessage; }
-    QString accessToken() const { return m_accessToken; }
-    QString userId() const { return m_userId; }
+    bool isAuthenticated() const { return !accessToken_.isEmpty() && !userId_.isEmpty(); }
+    bool isLoading() const { return isLoading_; }
+    QString errorMessage() const { return errorMessage_; }
+    QString accessToken() const { return accessToken_; }
+    QString userId() const { return userId_; }
 
     Q_INVOKABLE void login(const QString &email, const QString &password);
     Q_INVOKABLE void refreshSession();
@@ -41,14 +41,14 @@ private:
     void saveSession(const QString &accessToken, const QString &refreshToken, const QString &userId);
     void loadSession();
 
-    // Replace with your Supabase URL and Publishable (anon) key
-    const QString m_supabaseUrl = QStringLiteral("https://<YOUR_PROJECT_REF>.supabase.co");
-    const QString m_supabaseAnonKey = QStringLiteral("<YOUR_SUPABASE_PUBLISHABLE_KEY>");
+    const QString supabaseUrl_ = QStringLiteral("https://jtatsxroqnhsseanelzh.supabase.co");
+    const QString supabaseAnonKey_ = QStringLiteral(
+        "sb_publishable_xUvNvFWCr_5i_ZmBvElbnQ_LAnryjCv");
 
-    QNetworkAccessManager m_network;
-    QString m_accessToken;
-    QString m_refreshToken;
-    QString m_userId;
-    bool m_isLoading = false;
-    QString m_errorMessage;
+    QNetworkAccessManager network_;
+    QString accessToken_;
+    QString refreshToken_;
+    QString userId_;
+    bool isLoading_ = false;
+    QString errorMessage_;
 };
